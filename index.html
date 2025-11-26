@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLATTY - Landing Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #52a8d8 0%, #3d8bc4 100%);
+            min-height: 100vh;
+            position: relative;
+            padding: 0 40px;
+        }
+
+        .hero-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 3px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 20px 120px;
+            gap: 80px;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 550px;
+        }
+
+        .hero-text h1 {
+            font-size: 52px;
+            color: white;
+            font-weight: 300;
+            line-height: 1.3;
+            margin-bottom: 35px;
+        }
+
+        .email-form {
+            display: inline-flex;
+        }
+
+        .email-input {
+            padding: 14px 18px;
+            font-size: 15px;
+            border: none;
+            width: 280px;
+            outline: none;
+            color: #aaa;
+        }
+
+        .email-input::placeholder {
+            color: #ccc;
+        }
+
+        .btn-invite {
+            padding: 14px 30px;
+            background: #f5a623;
+            color: white;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-invite:hover {
+            background: #e09615;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: #f8f8f8;
+            padding: 90px 40px;
+            text-align: center;
+        }
+
+        .content-section h2 {
+            font-size: 40px;
+            font-weight: 300;
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: #aaa;
+            max-width: 650px;
+            margin: 0 auto 70px;
+            line-height: 1.7;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 25px;
+        }
+
+        /* Chrome Icon */
+        .chrome-icon {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: 
+                conic-gradient(from 0deg, 
+                    #ea4335 0deg 120deg,
+                    #fbbc04 120deg 240deg, 
+                    #34a853 240deg 360deg);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chrome-icon::before {
+            content: '';
+            width: 70px;
+            height: 70px;
+            background: #4285f4;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .chrome-icon::after {
+            content: '';
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            z-index: 1;
+        }
+
+        /* Email Icon */
+        .email-icon {
+            width: 160px;
+            height: 120px;
+            background: #e77b7b;
+            border-radius: 6px;
+            position: relative;
+            margin: 20px auto;
+        }
+
+        .email-icon::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: white;
+            border: 3px solid #b8b8b8;
+            border-bottom: none;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .email-icon::after {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-top: 55px solid #e77b7b;
+        }
+
+        .email-lines {
+            position: absolute;
+            top: -20px;
+            left: 25px;
+            right: 25px;
+        }
+
+        .email-lines span {
+            display: block;
+            height: 3px;
+            background: #d4d4d4;
+            margin-bottom: 6px;
+        }
+
+        /* Document Icon */
+        .document-icon {
+            width: 160px;
+            height: 160px;
+            background: #dab850;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .document-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, transparent 50%, #c9a73d 50%);
+        }
+
+        .document-lines {
+            position: absolute;
+            top: 50px;
+            left: 25px;
+            right: 25px;
+        }
+
+        .document-lines span {
+            display: block;
+            height: 7px;
+            background: white;
+            margin-bottom: 14px;
+            border-radius: 1px;
+        }
+
+        .feature-item h3 {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .feature-item p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Email Divider */
+        .email-divider {
+            background: #f8f8f8;
+            padding: 50px 40px;
+            text-align: center;
+            border-top: 1px solid #e5e5e5;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        /* Phone Mockup */
+        .phone-container {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .phone-mockup {
+            max-width: 280px;
+            margin: 0 auto;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border-radius: 25px;
+            overflow: hidden;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto 18px;
+            overflow: hidden;
+        }
+
+        .team-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-member h3 {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .team-member p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .social-icon {
+            color: #52a8d8;
+            font-size: 18px;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            background: white;
+            padding: 90px 40px;
+        }
+
+        .contact-form {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 15px;
+            border: 1px solid #ddd;
+            outline: none;
+            font-family: inherit;
+            color: #666;
+        }
+
+        .form-control::placeholder {
+            color: #ccc;
+        }
+
+        .form-control:focus {
+            border-color: #52a8d8;
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            padding: 14px 35px;
+            background: #f5a623;
+            color: white;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #e09615;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-image {
+                justify-content: center;
+            }
+
+            .features-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <nav class="hero-nav">
+            <div class="logo">FLATTY</div>
+            <a href="#" class="nav-link">Already a member?</a>
+        </nav>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Make your landing page look really good.</h1>
+                <form class="email-form">
+                    <input type="email" class="email-input" placeholder="Enter your email address">
+                    <button type="button" class="btn-invite">Invite Me!</button>
+                </form>
+            </div>
+            <div class="hero-image">
+                <svg width="320" height="600" viewBox="0 0 320 600" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Phone Device -->
+                    <g>
+                        <!-- Phone frame -->
+                        <rect x="40" y="20" width="240" height="500" rx="25" fill="#e8e8e8"/>
+                        <rect x="50" y="30" width="220" height="480" rx="15" fill="#4a4a4a"/>
+                        
+                        <!-- Home button -->
+                        <circle cx="160" cy="495" r="12" fill="#d0d0d0"/>
+                        
+                        <!-- Screen highlight -->
+                        <rect x="55" y="35" width="210" height="3" rx="1.5" fill="#5a5a5a" opacity="0.5"/>
+                    </g>
+                    
+                    <!-- Left Hand -->
+                    <path d="M 0,380 Q 35,420 60,480 L 60,600 L 0,600 Z" fill="#e8b896"/>
+                    <ellipse cx="45" cy="410" rx="15" ry="20" fill="#d4a57a"/>
+                    
+                    <!-- Right Hand -->
+                    <path d="M 320,380 Q 285,420 260,480 L 260,600 L 320,600 Z" fill="#e8b896"/>
+                    <ellipse cx="275" cy="410" rx="15" ry="20" fill="#d4a57a"/>
+                    
+                    <!-- Finger pointing at screen -->
+                    <ellipse cx="200" cy="240" rx="22" ry="32" fill="#d4a57a" transform="rotate(-15 200 240)"/>
+                    <ellipse cx="192" cy="215" rx="18" ry="28" fill="#e8b896" transform="rotate(-15 192 215)"/>
+                    <ellipse cx="186" cy="195" rx="14" ry="20" fill="#f0c4a0" transform="rotate(-12 186 195)"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="content-section">
+        <h2>Your Landing Page<br>Looks Wonderful Now.</h2>
+        <p class="section-subtitle">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>
+        
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <div class="chrome-icon"></div>
+                </div>
+                <h3>1 - Browser Compatibility</h3>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever.</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <div class="email-icon">
+                        <div class="email-lines">
+                            <span></span>
+                            <span style="width: 80%;"></span>
+                        </div>
+                    </div>
+                </div>
+                <h3>2 - Email Campaigns</h3>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever.</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <div class="document-icon">
+                        <div class="document-lines">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span style="width: 60%;"></span>
+                        </div>
+                    </div>
+                </div>
+                <h3>3 - Gather Your Notes</h3>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email Divider -->
+    <section class="email-divider">
+        <form class="email-form">
+            <input type="email" class="email-input" placeholder="Enter your email address">
+            <button type="button" class="btn-invite">Invite Me!</button>
+        </form>
+    </section>
+
+    <!-- App Section -->
+    <section class="content-section">
+        <h2>Flatty is for Everyone.</h2>
+        <p class="section-subtitle">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>
+        
+        <div class="phone-container">
+            <div class="phone-mockup">
+                <svg width="280" height="500" viewBox="0 0 280 500" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Phone -->
+                    <rect width="280" height="500" rx="25" fill="white"/>
+                    <rect x="10" y="35" width="260" height="440" rx="8" fill="#2e3e4e"/>
+                    
+                    <!-- Status bar elements -->
+                    <circle cx="140" cy="15" r="2.5" fill="#ccc"/>
+                    <rect x="120" cy="12" width="15" height="6" rx="2" fill="#ccc"/>
+                    <rect x="155" cy="12" width="20" height="6" rx="2" fill="#ccc"/>
+                    
+                    <!-- App icons grid -->
+                    <g>
+                        <circle cx="70" cy="100" r="22" fill="#4db848"/>
+                        <circle cx="140" cy="100" r="22" fill="#e84c65"/>
+                        <circle cx="210" cy="100" r="22" fill="#00a8e8"/>
+                    </g>
+                    
+                    <!-- List items -->
+                    <rect x="30" y="160" width="220" height="30" rx="4" fill="#3a4a5a"/>
+                    <circle cx="45" cy="175" r="8" fill="#00b4d8"/>
+                    <rect x="30" y="200" width="220" height="30" rx="4" fill="#3a4a5a"/>
+                    <circle cx="45" cy="215" r="8" fill="#ffa500"/>
+                    <rect x="30" y="240" width="220" height="30" rx="4" fill="#3a4a5a"/>
+                    <circle cx="45" cy="255" r="8" fill="#ff6b6b"/>
+                    
+                    <!-- Bottom icons -->
+                    <g>
+                        <circle cx="70" cy="390" r="22" fill="#00d4ff"/>
+                        <circle cx="140" cy="390" r="22" fill="#90ee90"/>
+                        <circle cx="210" cy="390" r="22" fill="#1da1f2"/>
+                    </g>
+                    
+                    <!-- Home button -->
+                    <rect x="115" y="470" width="50" height="4" rx="2" fill="#ddd"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email Divider -->
+    <section class="email-divider">
+        <form class="email-form">
+            <input type="email" class="email-input" placeholder="Enter your email address">
+            <button type="button" class="btn-invite">Invite Me!</button>
+        </form>
+    </section>
+
+    <!-- Team Section -->
+    <section class="content-section" style="background: white;">
+        <h2>Our Awesome Team.<br>Design Lovers.</h2>
+        <p class="section-subtitle">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>
+        
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-avatar">
+                    <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="70" cy="70" r="70" fill="#a8d5e8"/>
+                        <circle cx="70" cy="55" r="22" fill="#e8b896"/>
+                        <ellipse cx="70" cy="105" rx="35" ry="30" fill="#5a7a8c"/>
+                    </svg>
+                </div>
+                <h3>Michael Robson</h3>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever.</p>
+                <div class="social-icons">
+                    <span class="social-icon">✈</span>
+                    <span class="social-icon">📱</span>
+                    <span class="social-icon">🌐</span>
+                </div>
+            </div>
+            
+            <div class="team-member">
+                <div class="team-avatar">
+                    <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="70" cy="70" r="70" fill="#8b6f47"/>
+                        <circle cx="70" cy="55" r="22" fill="#d4a57a"/>
+                        <ellipse cx="70" cy="105" rx="35" ry="30" fill="#5a4a3a"/>
+                    </svg>
+                </div>
+                <h3>Pete Ford</h3>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever.</p>
+                <div class="social-icons">
+                    <span class="social-icon">✈</span>
+                    <span class="social-icon">📱</span>
+                    <span class="social-icon">🌐</span>
+                </div>
+            </div>
+            
+            <div class="team-member">
+                <div class="team-avatar">
+                    <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="70" cy="70" r="70" fill="#f0c4a0"/>
+                        <circle cx="70" cy="55" r="22" fill="#e8b896"/>
+                        <ellipse cx="70" cy="105" rx="35" ry="30" fill="#8b5a3c"/>
+                    </svg>
+                </div>
+                <h3>Angelica Finning</h3>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever.</p>
+                <div class="social-icons">
+                    <span class="social-icon">✈</span>
+                    <span class="social-icon">📱</span>
+                    <span class="social-icon">🌐</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email Divider -->
+    <section class="email-divider">
+        <form class="email-form">
+            <input type="email" class="email-input" placeholder="Enter your email address">
+            <button type="button" class="btn-invite">Invite Me!</button>
+        </form>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <h2 style="text-align: center; font-size: 40px; font-weight: 300; color: #555; margin-bottom: 35px;">Contact Us</h2>
+        <form class="contact-form">
+            <div class="form-group">
+                <input type="text" class="form-control" placeholder="Your Name">
+            </div>
+            <div class="form-group">
+                <input type="email" class="form-control" placeholder="Your Email">
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control" placeholder="Subject">
+            </div>
+            <div class="form-group">
+                <textarea class="form-control" placeholder="Your Message"></textarea>
+            </div>
+            <div style="text-align: center;">
+                <button type="submit" class="btn-submit">Send Message</button>
+            </div>
+        </form>
+    </section>
+</body>
+</html>
